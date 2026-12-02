@@ -68,7 +68,6 @@ Groups tabs and panels so that one panel shows at a time.
 | ------------- | ------------- | --------- | ---------------------- | --------- | ---------------------------------------------------------------------------------------------------------------------------------- |
 | appearance    | appearance    |           | "default" \| "inverse" | `default` | Sets the color scheme for the background the tabs sit on. Use `inverse` on dark backgrounds.                                       |
 | selectOnFocus | selectonfocus |           | boolean                |           | Selects a tab as soon as the arrow keys, `Home`, or `End` move focus to it. Without it, people press `Enter` or `Space` to select. |
-| ondark        | ondark        |           | boolean                |           | Deprecated: Use `appearance="inverse"` instead.                                                                                    |
 
 ### Methods
 
