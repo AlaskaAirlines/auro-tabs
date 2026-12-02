@@ -106,7 +106,7 @@ export class AuroTabpanel extends LitElement {
 
   /**
    * @private
-   * @description Sets the relevant attributes on the parent element for this component.
+   * @description Sets the `tabpanel` role and puts the panel in the keyboard tab order.
    * @method setAttributes
    * @returns {void}
    */

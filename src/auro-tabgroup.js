@@ -28,7 +28,7 @@ const KEYCODE = {
  *
  * **Key capabilities**
  * - **Selects on focus**: Set `selectonfocus` to select a tab as soon as the arrow keys, `Home`, or `End` move focus to it.
- * - **Adapts to dark backgrounds**: Set `appearance="inverse"` to restyle the tabs for dark backgrounds.
+ * - **Adapts to dark backgrounds**: Set `appearance="inverse"` to give the sliding indicator and the focus outline their dark-background colors, while the tab text keeps the color it inherits.
  * - **Keyboard navigation**: Always on. The left and right arrow keys, `Home`, and `End` move between tabs.
  *
  * **Example**
@@ -48,17 +48,17 @@ const KEYCODE = {
  * @summary An accessible group of tabs and panels, with keyboard navigation and a sliding indicator.
  * @slot tabs - The `auro-tab` elements for the tab list, wrapped in one element with `slot="tabs"`.
  * @slot panels - The `auro-tabpanel` elements, one per tab, in the same order as the tabs.
- * @csspart tabgroup__root - The root element of the tab group.
+ * @csspart tabgroup__root - The container that holds the tab list and the panels.
  * @csspart tabgroup__tabs - The wrapper element for the tabs, with the `tablist` role.
- * @csspart tabgroup__panels - The panel wrapper element.
- * @csspart slider-positioner - The slider positioner element (non-visual, only used to center slider on tab).
- * @csspart slider - The slider element.
+ * @csspart tabgroup__panels - The element that holds the panels, below the tab list.
+ * @csspart slider-positioner - The wrapper that the tab group sizes and positions under the selected tab, and that centers the `slider` part.
+ * @csspart slider - The bar under the selected tab that marks it as selected.
  */
 export class AuroTabgroup extends LitElement {
   static get properties() {
     return {
       /**
-       * Sets the color scheme for the background the tabs sit on. Use `inverse` on dark backgrounds.
+       * Sets the color scheme for the background the tabs sit on. Use `inverse` on dark backgrounds to give the sliding indicator and the focus outline their dark-background colors. The tab text keeps the color it inherits.
        * @type {"default" | "inverse"}
        * @property {String} appearance
        * @default 'default'
@@ -90,7 +90,7 @@ export class AuroTabgroup extends LitElement {
       },
 
       /**
-       * The inline styles for the slider element.
+       * The inline `width` and `left` styles that place the slider positioner under the selected tab.
        * @type {{ width?: string | number, left?: string }}
        * @default {}
        * @private
@@ -101,7 +101,7 @@ export class AuroTabgroup extends LitElement {
       },
 
       /**
-       * @property {Boolean} rightChevronIsVisible - Whether or not the right chevron is visible.
+       * @property {Boolean} rightChevronIsVisible - Tracks whether the tab group's content overflows and isn't scrolled to its end. Nothing in the component renders from it today.
        * @private
        */
       rightChevronIsVisible: {
@@ -112,7 +112,7 @@ export class AuroTabgroup extends LitElement {
       },
 
       /**
-       * @property {Boolean} leftChevronIsVisible - Whether or not the left chevron is visible.
+       * @property {Boolean} leftChevronIsVisible - Tracks whether the tab group's content overflows and is scrolled away from its start. Nothing in the component renders from it today.
        * @private
        */
       leftChevronIsVisible: {
@@ -124,7 +124,7 @@ export class AuroTabgroup extends LitElement {
   }
 
   /**
-   * @description All auro-tab elements in the tab group.
+   * @description Gets the `auro-tab` elements in the tab group.
    * @returns {Array<AuroTab>}
    * @private
    * @readonly
@@ -134,7 +134,7 @@ export class AuroTabgroup extends LitElement {
   }
 
   /**
-   * @description All auro-tab elements in the tab group.
+   * @description Gets the `auro-tabpanel` elements in the tab group.
    * @returns {Array<AuroTabpanel>}
    * @private
    * @readonly
@@ -144,7 +144,7 @@ export class AuroTabgroup extends LitElement {
   }
 
   /**
-   * @description The index of the currently selected tab.
+   * @description Gets the index of the tab that has focus, or -1 if none does. This is the selected tab unless the arrow keys moved focus without selecting.
    * @returns {number}
    * @private
    * @readonly
@@ -154,7 +154,7 @@ export class AuroTabgroup extends LitElement {
   }
 
   /**
-   * @description Reference to the currently selected tab.
+   * @description Gets the `auro-tab` that has focus. This is the selected tab unless the arrow keys moved focus without selecting.
    * @returns {HTMLElement}
    * @private
    * @readonly
@@ -164,7 +164,7 @@ export class AuroTabgroup extends LitElement {
   }
 
   /**
-   * @description Getter for tab group container scroll size.
+   * @description Gets how far the tab group container can scroll, in pixels. Returns 0 when the content fits or the container doesn't exist yet.
    * @returns {Number}
    * @private
    * @readonly
@@ -271,7 +271,7 @@ export class AuroTabgroup extends LitElement {
   }
 
   /**
-   * @description Propagates the appearance attribute to child tabs.
+   * @description Sets the `appearance` attribute on every tab to match the tab group.
    * @method propagateAppearanceToTabs
    * @private
    */
@@ -282,7 +282,7 @@ export class AuroTabgroup extends LitElement {
   }
 
   /**
-   * Loop through tabs and match with same-index panels.
+   * Pairs each tab with the panel at the same index, hides that panel, and links the two with `aria-controls` and `aria-labelledby`. Selects the tab if it has `selected` set.
    * @private
    * @returns {void}
    */
@@ -309,7 +309,7 @@ export class AuroTabgroup extends LitElement {
   }
 
   /**
-   * @description Function to add event listeners to the component.
+   * @description Adds the `tab-selected`, `tab-focused`, `keydown`, and `click` listeners to the tab group.
    * @method addEventListeners
    * @private
    */
@@ -321,7 +321,7 @@ export class AuroTabgroup extends LitElement {
   }
 
   /**
-   * @description Function to remove event listeners from the component.
+   * @description Removes the `keydown` and `click` listeners from the tab group and stops the resize observer.
    * @method removeEventListeners
    * @private
    */
@@ -332,8 +332,7 @@ export class AuroTabgroup extends LitElement {
   }
 
   /**
-   * @description Handler for when an element is added or removed from
-   * one of the shadow DOM slots.
+   * @description Called when tabs or panels are added or removed. Pairs each tab with its panel, gives each tab the tab group's `appearance`, and selects the first tab when no tab is selected yet and that tab has a panel. Sets `aria-busy` on the tab group while it works.
    * @private
    */
   #handleTabPanelConnections = () => {
@@ -403,9 +402,9 @@ export class AuroTabgroup extends LitElement {
   }
 
   /**
-   * @description Function handler for keyDown event.
+   * @description Called when a key is pressed on a tab or the tab list. Moves focus with the left and right arrow keys, `Home`, and `End`, and also selects the tab when `selectonfocus` is set. Ignores keys pressed with `Alt` held.
    * @private
-   * @param {KeyboardEvent} event HTML onkeydown keyboard event.
+   * @param {KeyboardEvent} event The keydown event.
    */
   onKeyDown(event) {
     // Don’t handle modifier shortcuts typically used by assistive technology.
@@ -472,9 +471,9 @@ export class AuroTabgroup extends LitElement {
   }
 
   /**
-   * @description Function handler for click event.
+   * @description Called when the tab group is clicked. Selects the clicked tab, and does nothing when the click isn't on a tab.
    * @method onClick
-   * @param {Event} event HTML click Event.
+   * @param {Event} event The click event.
    * @private
    */
   onClick(event) {
@@ -496,8 +495,8 @@ export class AuroTabgroup extends LitElement {
   }
 
   /**
-   * @description Sets the slider styles for the active tab.
-   * @param {Event<tab-selected>} event Dispatched from auro-tab.
+   * @description Called when a tab fires `tab-selected`. Selects that tab, then sizes and positions the slider under it.
+   * @param {Event<tab-selected>} event The `tab-selected` event from an `auro-tab`.
    * @private
    */
   handleTabSelected(event) {
@@ -523,8 +522,8 @@ export class AuroTabgroup extends LitElement {
   }
 
   /**
-   * Handles the tab focus event.
-   * @param {FocusEvent} event - The focus event.
+   * Called when a tab fires `tab-focused`. Records which tab has focus.
+   * @param {CustomEvent} event - The `tab-focused` event from an `auro-tab`.
    * @private
    */
   handleTabFocused(event) {
@@ -533,9 +532,9 @@ export class AuroTabgroup extends LitElement {
   }
 
   /**
-   * @description Function to generate icon based in icon param.
-   * @param {string} icon SVG string.
-   * @returns {HTMLElement}
+   * @description Creates an element from the SVG markup in the `svg` property of an icon object.
+   * @param {{ svg: string }} icon - The icon object whose `svg` property holds the SVG markup.
+   * @returns {ChildNode} The first node of the parsed markup.
    * @private
    */
   generateIcon(icon) {
@@ -544,7 +543,7 @@ export class AuroTabgroup extends LitElement {
   }
 
   /**
-   * @description Function to save the tab group container scroll position state.
+   * @description Saves the tab group container's horizontal scroll position in `scrollPosition`.
    * @method onTabGroupScroll
    * @private
    */
@@ -553,9 +552,9 @@ export class AuroTabgroup extends LitElement {
   }
 
   /**
-   * @description Function handler for the scroll button click action.
+   * @description Scrolls the tab group container by its visible width, toward the start for `prev` or the end for `next`. Does nothing when it's already at that end.
    * @method scrollTab
-   * @param {string} direction Direction of the scroll.
+   * @param {string} direction The direction to scroll, either `prev` or `next`.
    * @private
    */
   scrollTab(direction) {
@@ -583,7 +582,7 @@ export class AuroTabgroup extends LitElement {
   }
 
   /**
-   * @description Function to set the resize observer for the tab group and set it to observe the tabGroup.
+   * @description Creates a resize observer that repositions the slider under the current tab when the tab group's size changes, and starts observing the `.tabgroup` element.
    * @method setResizeObserver
    * @param {HTMLElement} tabGroupContainer The tab group container element.
    * @private
@@ -598,7 +597,7 @@ export class AuroTabgroup extends LitElement {
   }
 
   /**
-   * @description Function to setup the tab group container.
+   * @description Finds the tab group container in the shadow DOM and starts tracking its scroll position.
    * @method setupTabGroupContainer
    * @private
    */
@@ -611,7 +610,7 @@ export class AuroTabgroup extends LitElement {
   }
 
   /**
-   * @description Update the chevron visibility when the state of the component changes.
+   * @description Updates `leftChevronIsVisible` and `rightChevronIsVisible` from the container's scroll position and size.
    * @method updateChevronVisibility
    * @private
    */
