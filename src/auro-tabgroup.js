@@ -53,7 +53,6 @@ const KEYCODE = {
  * @csspart tabgroup__panels - The panel wrapper element.
  * @csspart slider-positioner - The slider positioner element (non-visual, only used to center slider on tab).
  * @csspart slider - The slider element.
- * @attr {Boolean} ondark - Deprecated: Use `appearance="inverse"` instead.
  */
 export class AuroTabgroup extends LitElement {
   static get properties() {
@@ -120,16 +119,6 @@ export class AuroTabgroup extends LitElement {
         type: Boolean,
         attribute: false,
         reflect: false,
-      },
-
-      /**
-       * Deprecated: Use `appearance="inverse"` instead.
-       * @type {boolean}
-       * @deprecated Use `appearance="inverse"` instead.
-       */
-      ondark: {
-        type: Boolean,
-        reflect: true,
       },
     };
   }
@@ -282,18 +271,12 @@ export class AuroTabgroup extends LitElement {
   }
 
   /**
-   * @description Propagates the ondark attribute to child tabs.
-   * @method propagateOnDarkToTabs
+   * @description Propagates the appearance attribute to child tabs.
+   * @method propagateAppearanceToTabs
    * @private
    */
-  propagateOnDarkToTabs() {
+  propagateAppearanceToTabs() {
     this.allTabs.forEach((tab) => {
-      if (this.ondark) {
-        tab.setAttribute("ondark", "");
-      } else {
-        tab.removeAttribute("ondark");
-      }
-
       tab.setAttribute("appearance", this.appearance);
     });
   }
@@ -358,7 +341,7 @@ export class AuroTabgroup extends LitElement {
     this.busy = true;
 
     this.#associateTabsWithPanels();
-    this.propagateOnDarkToTabs();
+    this.propagateAppearanceToTabs();
 
     // If none of the tabs were set to be focused, focus the first tab
     if (this.focusedTabIdx === -1 && this.allTabs[0]?.panel) {
@@ -649,11 +632,8 @@ export class AuroTabgroup extends LitElement {
   updated(changedProperties) {
     this.updateChevronVisibility();
 
-    if (
-      changedProperties.has("appearance") ||
-      changedProperties.has("ondark")
-    ) {
-      this.propagateOnDarkToTabs();
+    if (changedProperties.has("appearance")) {
+      this.propagateAppearanceToTabs();
     }
   }
 
