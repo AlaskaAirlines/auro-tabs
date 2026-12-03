@@ -5,28 +5,13 @@
 
 A tab that shows its matching panel when selected. Use it only inside an `auro-tabgroup`.
 
-**Key capabilities**
-- **Shows its panel**: Set `selected` to show the matching panel and hide the others.
-- **Skipped by arrow keys**: Set `disabled` to skip the tab when the arrow keys move between tabs.
-- **Adapts to dark backgrounds**: Set `appearance="inverse"` on the tab group to restyle its tabs for dark backgrounds.
-
-**Example**
-<pre class="language-html"><code class="language-html">&lt;auro-tabgroup&gt;
-  &lt;div slot="tabs"&gt;
-    &lt;auro-tab&gt;Baggage info&lt;/auro-tab&gt;
-  &lt;/div&gt;
-  &lt;div slot="panels"&gt;
-    &lt;auro-tabpanel&gt;Baggage details&lt;/auro-tabpanel&gt;
-  &lt;/div&gt;
-&lt;/auro-tabgroup&gt;</code></pre>
-
 ### Properties and attributes
 
-| Properties | Attributes | Modifiers | Type                   | Default   | Description                                                                                                                                              |
-| ---------- | ---------- | --------- | ---------------------- | --------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| appearance | appearance |           | "default" \| "inverse" | `default` | Sets the color scheme for the background the tab sits on. Use `inverse` on dark backgrounds. The tab group sets this for you.                            |
-| disabled   | disabled   |           | boolean                |           | Skips the tab when the arrow keys move between tabs and stops clicks from selecting it. Doesn't currently stop the `selectTab` method from selecting it. |
-| selected   | selected   |           | boolean                |           | Shows this tab's panel and hides the others.                                                                                                             |
+| Properties | Attributes | Modifiers | Type                   | Default   | Description                                                                                                                                                                             |
+| ---------- | ---------- | --------- | ---------------------- | --------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| appearance | appearance |           | "default" \| "inverse" | `default` | Sets the color scheme for the background the tab sits on. Use `inverse` on dark backgrounds to give the tab's focus outline its dark-background color. The tab group sets this for you. |
+| disabled   | disabled   |           | boolean                |           | Skips the tab when the arrow keys move between tabs and stops clicks from selecting it. Doesn't currently stop the `selectTab` method from selecting it.                                |
+| selected   | selected   |           | boolean                |           | Shows this tab's panel and hides the others.                                                                                                                                            |
 
 ### Methods
 
@@ -44,30 +29,12 @@ A tab that shows its matching panel when selected. Use it only inside an `auro-t
 
 Groups tabs and panels so that one panel shows at a time.
 
-**Key capabilities**
-- **Selects on focus**: Set `selectonfocus` to select a tab as soon as the arrow keys, `Home`, or `End` move focus to it.
-- **Adapts to dark backgrounds**: Set `appearance="inverse"` to restyle the tabs for dark backgrounds.
-- **Keyboard navigation**: Always on. The left and right arrow keys, `Home`, and `End` move between tabs.
-
-**Example**
-<pre class="language-html"><code class="language-html">&lt;auro-tabgroup&gt;
-  &lt;div slot="tabs"&gt;
-    &lt;auro-tab&gt;First tab&lt;/auro-tab&gt;
-    &lt;auro-tab&gt;Second tab&lt;/auro-tab&gt;
-  &lt;/div&gt;
-  &lt;div slot="panels"&gt;
-    &lt;auro-tabpanel&gt;First panel&lt;/auro-tabpanel&gt;
-    &lt;auro-tabpanel&gt;Second panel&lt;/auro-tabpanel&gt;
-  &lt;/div&gt;
-&lt;/auro-tabgroup&gt;</code></pre>
-
 ### Properties and attributes
 
-| Properties    | Attributes    | Modifiers | Type                   | Default   | Description                                                                                                                        |
-| ------------- | ------------- | --------- | ---------------------- | --------- | ---------------------------------------------------------------------------------------------------------------------------------- |
-| appearance    | appearance    |           | "default" \| "inverse" | `default` | Sets the color scheme for the background the tabs sit on. Use `inverse` on dark backgrounds.                                       |
-| selectOnFocus | selectonfocus |           | boolean                |           | Selects a tab as soon as the arrow keys, `Home`, or `End` move focus to it. Without it, people press `Enter` or `Space` to select. |
-| ondark        | ondark        |           | boolean                |           | Deprecated: Use `appearance="inverse"` instead.                                                                                    |
+| Properties    | Attributes    | Modifiers | Type                   | Default   | Description                                                                                                                                                                                                             |
+| ------------- | ------------- | --------- | ---------------------- | --------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| appearance    | appearance    |           | "default" \| "inverse" | `default` | Sets the color scheme for the background the tabs sit on. Use `inverse` on dark backgrounds to give the sliding indicator and the focus outline their dark-background colors. The tab text keeps the color it inherits. |
+| selectOnFocus | selectonfocus |           | boolean                |           | Selects a tab as soon as the arrow keys, `Home`, or `End` move focus to it. Without it, people press `Enter` or `Space` to select.                                                                                      |
 
 ### Methods
 
@@ -84,31 +51,17 @@ Groups tabs and panels so that one panel shows at a time.
 
 ### CSS shadow parts
 
-| Name              | Description                                                                    |
-| ----------------- | ------------------------------------------------------------------------------ |
-| slider            | The slider element.                                                            |
-| slider-positioner | The slider positioner element (non-visual, only used to center slider on tab). |
-| tabgroup__panels  | The panel wrapper element.                                                     |
-| tabgroup__root    | The root element of the tab group.                                             |
-| tabgroup__tabs    | The wrapper element for the tabs, with the `tablist` role.                     |
+| Name              | Description                                                                                                    |
+| ----------------- | -------------------------------------------------------------------------------------------------------------- |
+| slider            | The bar under the selected tab that marks it as selected.                                                      |
+| slider-positioner | The wrapper that the tab group sizes and positions under the selected tab, and that centers the `slider` part. |
+| tabgroup__panels  | The element that holds the panels, below the tab list.                                                         |
+| tabgroup__root    | The container that holds the tab list and the panels.                                                          |
+| tabgroup__tabs    | The wrapper element for the tabs, with the `tablist` role.                                                     |
 
 # auro-tabpanel
 
 The content that shows when its matching tab is selected. Use it only inside an `auro-tabgroup`.
-
-**Key capabilities**
-- **Hides when its tab isn't selected**: The tab group sets `hidden` on every panel except the selected one.
-- **Reachable by keyboard**: A visible panel is always in the keyboard tab order.
-
-**Example**
-<pre class="language-html"><code class="language-html">&lt;auro-tabgroup&gt;
-  &lt;div slot="tabs"&gt;
-    &lt;auro-tab&gt;Baggage info&lt;/auro-tab&gt;
-  &lt;/div&gt;
-  &lt;div slot="panels"&gt;
-    &lt;auro-tabpanel&gt;Baggage details&lt;/auro-tabpanel&gt;
-  &lt;/div&gt;
-&lt;/auro-tabgroup&gt;</code></pre>
 
 ### Properties and attributes
 
