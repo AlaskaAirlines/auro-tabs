@@ -23,7 +23,7 @@ export class ChildItemService {
   #subscribers = [];
 
   /**
-   * @property {Object[]} current - The items the service currently manages.
+   * @property {Object[]} current - Gets the items the service currently manages.
    */
   get current() {
     return this.#items;
@@ -64,7 +64,7 @@ export class ChildItemService {
   }
 
   /**
-   * Notify all subscribers of changes in the items array.
+   * Notifies all subscribers that the items changed.
    */
   #notifySubscribers() {
     for (const callback of this.#subscribers)

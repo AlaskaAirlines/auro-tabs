@@ -16,7 +16,7 @@ import styleCss from "./styles/tab-style.scss";
  * **Key capabilities**
  * - **Shows its panel**: Set `selected` to show the matching panel and hide the others.
  * - **Skipped by arrow keys**: Set `disabled` to skip the tab when the arrow keys move between tabs.
- * - **Adapts to dark backgrounds**: Set `appearance="inverse"` on the tab group to restyle its tabs for dark backgrounds.
+ * - **Adapts to dark backgrounds**: Set `appearance="inverse"` on the tab group to give the tab's focus outline its dark-background color.
  *
  * **Example**
  * ```html
@@ -37,7 +37,7 @@ export class AuroTab extends LitElement {
   static get properties() {
     return {
       /**
-       * Sets the color scheme for the background the tab sits on. Use `inverse` on dark backgrounds. The tab group sets this for you.
+       * Sets the color scheme for the background the tab sits on. Use `inverse` on dark backgrounds to give the tab's focus outline its dark-background color. The tab group sets this for you.
        * @type {"default" | "inverse"}
        * @prop {String} appearance
        * @default "default"
@@ -118,7 +118,7 @@ export class AuroTab extends LitElement {
   }
 
   /**
-   * Add event listeners for the component.
+   * Adds the `keydown` listener that selects the tab when `Enter` or `Space` is pressed.
    * @returns {void}
    * @private
    */
@@ -127,7 +127,7 @@ export class AuroTab extends LitElement {
   }
 
   /**
-   * Handles the keydown event for the tab.
+   * Called when a key is pressed on the tab. Selects the tab when the key is `Enter` or `Space`.
    * @param {KeyboardEvent} event - The keydown event.
    * @private
    */
@@ -139,8 +139,8 @@ export class AuroTab extends LitElement {
   };
 
   /**
-   * Sets the focus state for the tab.
-   * @param {boolean} focused - Whether the tab should be focused.
+   * Sets whether the tab has focus and fires `tab-focused` or `tab-blurred`.
+   * @param {boolean} focused - If true, focuses the tab and puts it in the keyboard tab order. If false, takes it out of the tab order.
    * @private
    */
   setFocused(focused) {
@@ -180,7 +180,7 @@ export class AuroTab extends LitElement {
 
   /**
    * @private
-   * @description Sets the relevant attributes on the parent element for this component.
+   * @description Sets the `tab` role on the tab.
    * @method setAttributes
    */
   setAttributes() {
@@ -200,7 +200,7 @@ export class AuroTab extends LitElement {
   }
 
   /**
-   * @description Applies changes to the component required for proper accessibility
+   * @description Sets `role="none"` on a link in the tab's shadow DOM, if there is one, to avoid nested interactive elements.
    * @method applyA11y
    * @private
    */
@@ -213,7 +213,7 @@ export class AuroTab extends LitElement {
   }
 
   /**
-   * @description Updates the selected state of the tab and emits the tab-selected event.
+   * @description Sets `tabindex` and `aria-selected` from the tab's `selected` and `focused` states, and fires `tab-selected` when the tab is selected.
    * @method updateSelected
    * @returns {void}
    * @private
@@ -230,7 +230,7 @@ export class AuroTab extends LitElement {
   }
 
   /**
-   * Dispatch a custom event from the component.
+   * Dispatches a custom event that bubbles up and crosses shadow DOM boundaries.
    * @param {string} eventName - The name of the event to dispatch.
    * @param {*} detail - The detail payload to include with the event.
    * @private
