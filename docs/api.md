@@ -5,7 +5,7 @@ A tab that shows its matching panel when selected. Use it only inside an `auro-t
 **Key capabilities**
 - **Shows its panel**: Set `selected` to show the matching panel and hide the others.
 - **Skipped by arrow keys**: Set `disabled` to skip the tab when the arrow keys move between tabs.
-- **Adapts to dark backgrounds**: Set `appearance="inverse"` on the tab group to restyle its tabs for dark backgrounds.
+- **Adapts to dark backgrounds**: Set `appearance="inverse"` on the tab group to give the tab's focus outline its dark-background color.
 
 **Example**
 ```html
@@ -45,7 +45,7 @@ Groups tabs and panels so that one panel shows at a time.
 
 **Key capabilities**
 - **Selects on focus**: Set `selectonfocus` to select a tab as soon as the arrow keys, `Home`, or `End` move focus to it.
-- **Adapts to dark backgrounds**: Set `appearance="inverse"` to restyle the tabs for dark backgrounds.
+- **Adapts to dark backgrounds**: Set `appearance="inverse"` to give the sliding indicator and the focus outline their dark-background colors, while the tab text keeps the color it inherits.
 - **Keyboard navigation**: Always on. The left and right arrow keys, `Home`, and `End` move between tabs.
 
 **Example**
