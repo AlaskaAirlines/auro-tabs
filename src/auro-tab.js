@@ -31,6 +31,7 @@ import styleCss from "./styles/tab-style.scss";
  * ```
  *
  * @summary An accessible tab that shows its matching panel when selected.
+ * @customElement auro-tab
  * @csspart tab-root - The wrapper element around the tab's content.
  */
 export class AuroTab extends LitElement {

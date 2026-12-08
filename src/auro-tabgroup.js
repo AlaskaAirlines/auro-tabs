@@ -46,6 +46,7 @@ const KEYCODE = {
  * ```
  *
  * @summary An accessible group of tabs and panels, with keyboard navigation and a sliding indicator.
+ * @customElement auro-tabgroup
  * @slot tabs - The `auro-tab` elements for the tab list, wrapped in one element with `slot="tabs"`.
  * @slot panels - The `auro-tabpanel` elements, one per tab, in the same order as the tabs.
  * @csspart tabgroup__root - The container that holds the tab list and the panels.
