@@ -5,6 +5,21 @@
 
 A tab that shows its matching panel when selected. Use it only inside an `auro-tabgroup`.
 
+**Key capabilities**
+- **Shows its panel**: Set `selected` to show the matching panel and hide the others.
+- **Skipped by arrow keys**: Set `disabled` to skip the tab when the arrow keys move between tabs.
+- **Adapts to dark backgrounds**: Set `appearance="inverse"` on the tab group to give the tab's focus outline its dark-background color.
+
+**Example**
+<pre class="language-html"><code class="language-html">&lt;auro-tabgroup&gt;
+  &lt;div slot="tabs"&gt;
+    &lt;auro-tab&gt;Baggage info&lt;/auro-tab&gt;
+  &lt;/div&gt;
+  &lt;div slot="panels"&gt;
+    &lt;auro-tabpanel&gt;Baggage details&lt;/auro-tabpanel&gt;
+  &lt;/div&gt;
+&lt;/auro-tabgroup&gt;</code></pre>
+
 ### Properties and attributes
 
 | Properties | Attributes | Modifiers | Type                   | Default   | Description                                                                                                                                                                             |
@@ -28,6 +43,23 @@ A tab that shows its matching panel when selected. Use it only inside an `auro-t
 # auro-tabgroup
 
 Groups tabs and panels so that one panel shows at a time.
+
+**Key capabilities**
+- **Selects on focus**: Set `selectonfocus` to select a tab as soon as the arrow keys, `Home`, or `End` move focus to it.
+- **Adapts to dark backgrounds**: Set `appearance="inverse"` to give the sliding indicator and the focus outline their dark-background colors, while the tab text keeps the color it inherits.
+- **Keyboard navigation**: Always on. The left and right arrow keys, `Home`, and `End` move between tabs.
+
+**Example**
+<pre class="language-html"><code class="language-html">&lt;auro-tabgroup&gt;
+  &lt;div slot="tabs"&gt;
+    &lt;auro-tab&gt;First tab&lt;/auro-tab&gt;
+    &lt;auro-tab&gt;Second tab&lt;/auro-tab&gt;
+  &lt;/div&gt;
+  &lt;div slot="panels"&gt;
+    &lt;auro-tabpanel&gt;First panel&lt;/auro-tabpanel&gt;
+    &lt;auro-tabpanel&gt;Second panel&lt;/auro-tabpanel&gt;
+  &lt;/div&gt;
+&lt;/auro-tabgroup&gt;</code></pre>
 
 ### Properties and attributes
 
@@ -62,6 +94,20 @@ Groups tabs and panels so that one panel shows at a time.
 # auro-tabpanel
 
 The content that shows when its matching tab is selected. Use it only inside an `auro-tabgroup`.
+
+**Key capabilities**
+- **Hides when its tab isn't selected**: The tab group sets `hidden` on every panel except the selected one.
+- **Reachable by keyboard**: A visible panel is always in the keyboard tab order.
+
+**Example**
+<pre class="language-html"><code class="language-html">&lt;auro-tabgroup&gt;
+  &lt;div slot="tabs"&gt;
+    &lt;auro-tab&gt;Baggage info&lt;/auro-tab&gt;
+  &lt;/div&gt;
+  &lt;div slot="panels"&gt;
+    &lt;auro-tabpanel&gt;Baggage details&lt;/auro-tabpanel&gt;
+  &lt;/div&gt;
+&lt;/auro-tabgroup&gt;</code></pre>
 
 ### Properties and attributes
 
