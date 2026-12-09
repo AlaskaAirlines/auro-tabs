@@ -29,6 +29,7 @@ import styleCss from "./styles/tabpanel-style.scss";
  * ```
  *
  * @summary An accessible panel that shows when its matching tab is selected.
+ * @customElement auro-tabpanel
  */
 export class AuroTabpanel extends LitElement {
   static get properties() {
