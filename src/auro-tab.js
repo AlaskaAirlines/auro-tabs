@@ -42,6 +42,7 @@ export class AuroTab extends LitElement {
        * @type {"default" | "inverse"}
        * @prop {String} appearance
        * @default "default"
+       * @category ui
        */
       appearance: {
         type: String,
@@ -52,6 +53,7 @@ export class AuroTab extends LitElement {
       /**
        * Shows this tab's panel and hides the others.
        * @prop {boolean} selected
+       * @category behavior
        */
       selected: {
         type: Boolean,
@@ -72,6 +74,7 @@ export class AuroTab extends LitElement {
       /**
        * Skips the tab when the arrow keys move between tabs and stops clicks from selecting it. Doesn't currently stop the `selectTab` method from selecting it.
        * @property {boolean} disabled
+       * @category ui
        */
       disabled: {
         type: Boolean,
