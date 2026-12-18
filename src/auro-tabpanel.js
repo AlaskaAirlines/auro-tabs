@@ -37,6 +37,7 @@ export class AuroTabpanel extends LitElement {
       /**
        * Hides the panel and removes it from the keyboard tab order. The tab group sets this for you.
        * @property {boolean} hidden
+       * @category behavior
        */
       hidden: {
         type: Boolean,
