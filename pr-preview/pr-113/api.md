@@ -121,6 +121,8 @@ The content that shows when its matching tab is selected. Use it only inside an 
 | -------- | ------------------------------------------------------------- | ------ | -------------------------------------------------------- |
 | register | `name` (string) - The tag name to register the element under. |        | Registers the element with the browser under a tag name. |
 <!-- AURO-GENERATED-CONTENT:END -->
+<!-- AURO-GENERATED-CONTENT:START (FILE:src=./../docs/pages/examples.md) -->
+<!-- The below content is automatically added from ./../docs/pages/examples.md -->
 
 ## API examples
 
@@ -132,16 +134,16 @@ The content that shows when its matching tab is selected. Use it only inside an 
 <auro-tabgroup>
 <div slot="tabs">
 <auro-tab>
-        Baggage info
+      Baggage info
 </auro-tab>
 <auro-tab>
-        Help
+      Help
 </auro-tab>
 <auro-tab>
-        More
+      More
 </auro-tab>
 <auro-tab>
-        No panel
+      No panel
 </auro-tab>
 </div>
 <div slot="panels">
@@ -158,7 +160,6 @@ The content that shows when its matching tab is selected. Use it only inside an 
 <span slot="trigger">See code</span>
 <!-- AURO-GENERATED-CONTENT:START (CODE:src=./../apiExamples/basic.html) -->
 <!-- The below code snippet is automatically added from ./../apiExamples/basic.html -->
-
 <pre class="language-html"><code class="language-html">&lt;auro-tabgroup&gt;
   &lt;div slot="tabs"&gt;
     &lt;auro-tab&gt;
@@ -201,16 +202,16 @@ Pass an `auro-tab` to `selectTab` to select it in code.
 <auro-tabgroup id="select-tab-example">
 <div slot="tabs">
 <auro-tab>
-        Baggage info
+      Baggage info
 </auro-tab>
 <auro-tab>
-        Help
+      Help
 </auro-tab>
 <auro-tab>
-        More
+      More
 </auro-tab>
 <auro-tab>
-        No panel
+      No panel
 </auro-tab>
 </div>
 <div slot="panels">
@@ -227,7 +228,6 @@ Pass an `auro-tab` to `selectTab` to select it in code.
 <span slot="trigger">See code</span>
 <!-- AURO-GENERATED-CONTENT:START (CODE:src=./../apiExamples/selectTab.html) -->
 <!-- The below code snippet is automatically added from ./../apiExamples/selectTab.html -->
-
 <pre class="language-html"><code class="language-html">&lt;div style="margin-bottom: 36px;"&gt;
   &lt;button onClick="selectFirstTab()"&gt;Select first tab&lt;/button&gt;
   &lt;button onClick="selectSecondTab()"&gt;Select second tab&lt;/button&gt;
@@ -259,7 +259,6 @@ Pass an `auro-tab` to `selectTab` to select it in code.
 <!-- AURO-GENERATED-CONTENT:END -->
 <!-- AURO-GENERATED-CONTENT:START (CODE:src=./../demo/utils/selectTabExample.js) -->
 <!-- The below code snippet is automatically added from ./../demo/utils/selectTabExample.js -->
-
 <pre class="language-js"><code class="language-js">function getTabs() {
   const tabGroup = document.querySelector("#select-tab-example");
   return { tabGroup, tabs: [...tabGroup.querySelectorAll("auro-tab")] };
@@ -295,19 +294,19 @@ A tab fires `tab-selected` when it's selected.
 <auro-tabgroup id="tab-selected-example">
 <div slot="tabs">
 <auro-tab>
-        Baggage info
+      Baggage info
 </auro-tab>
 <auro-tab>
-        Select me!
+      Select me!
 </auro-tab>
 <auro-tab>
-        More
+      More
 </auro-tab>
 <auro-tab disabled>
-        Disabled
+      Disabled
 </auro-tab>
 <auro-tab>
-        No panel
+      No panel
 </auro-tab>
 </div>
 <div slot="panels">
@@ -325,7 +324,6 @@ A tab fires `tab-selected` when it's selected.
 <span slot="trigger">See code</span>
 <!-- AURO-GENERATED-CONTENT:START (CODE:src=./../apiExamples/tab-selected.html) -->
 <!-- The below code snippet is automatically added from ./../apiExamples/tab-selected.html -->
-
 <pre class="language-html"><code class="language-html">&lt;div style="margin-bottom: 36px;"&gt;
   &lt;button onClick="addListener()"&gt;Add event listener&lt;/button&gt;
   &lt;button onClick="removeListener()"&gt;Remove event listener&lt;/button&gt;
@@ -360,7 +358,6 @@ A tab fires `tab-selected` when it's selected.
 <!-- AURO-GENERATED-CONTENT:END -->
 <!-- AURO-GENERATED-CONTENT:START (CODE:src=./../demo/utils/onTabSelected.js) -->
 <!-- The below code snippet is automatically added from ./../demo/utils/onTabSelected.js -->
-
 <pre class="language-js"><code class="language-js">export function onTabSelected(e) {
   console.info(`Tab selected: ${e.target.innerText}`);
 }
@@ -383,16 +380,16 @@ export function removeListener() {
 <auro-tabgroup>
 <div slot="tabs">
 <auro-tab>
-        Baggage info
+      Baggage info
 </auro-tab>
 <auro-tab>
-        Help
+      Help
 </auro-tab>
 <auro-tab>
-        More
+      More
 </auro-tab>
 <auro-tab>
-        No panel
+      No panel
 </auro-tab>
 </div>
 <div slot="panels">
@@ -409,7 +406,6 @@ export function removeListener() {
 <span slot="trigger">See code</span>
 <!-- AURO-GENERATED-CONTENT:START (CODE:src=./../apiExamples/basic.html) -->
 <!-- The below code snippet is automatically added from ./../apiExamples/basic.html -->
-
 <pre class="language-html"><code class="language-html">&lt;auro-tabgroup&gt;
   &lt;div slot="tabs"&gt;
     &lt;auro-tab&gt;
@@ -447,16 +443,16 @@ Use `appearance="inverse"` when the tab group sits on a dark background.
 <auro-tabgroup appearance="inverse">
 <div slot="tabs">
 <auro-tab>
-        Baggage info
+      Baggage info
 </auro-tab>
 <auro-tab>
-        Help
+      Help
 </auro-tab>
 <auro-tab>
-        More
+      More
 </auro-tab>
 <auro-tab>
-        No panel
+      No panel
 </auro-tab>
 </div>
 <div slot="panels">
@@ -474,7 +470,6 @@ Use `appearance="inverse"` when the tab group sits on a dark background.
 <span slot="trigger">See code</span>
 <!-- AURO-GENERATED-CONTENT:START (CODE:src=./../apiExamples/inverseAppearance.html) -->
 <!-- The below code snippet is automatically added from ./../apiExamples/inverseAppearance.html -->
-
 <pre class="language-html"><code class="language-html">&lt;div style="color: white;"&gt;
   &lt;auro-tabgroup appearance="inverse"&gt;
   &lt;div slot="tabs"&gt;
@@ -502,3 +497,4 @@ Use `appearance="inverse"` when the tab group sits on a dark background.
 &lt;/div&gt;</code></pre>
 <!-- AURO-GENERATED-CONTENT:END -->
 </auro-accordion>
+<!-- AURO-GENERATED-CONTENT:END -->
