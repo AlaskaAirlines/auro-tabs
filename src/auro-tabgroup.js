@@ -47,8 +47,8 @@ const KEYCODE = {
  *
  * @summary An accessible group of tabs and panels, with keyboard navigation and a sliding indicator.
  * @customElement auro-tabgroup
- * @slot tabs - The `auro-tab` elements for the tab list, wrapped in one element with `slot="tabs"`.
- * @slot panels - The `auro-tabpanel` elements, one per tab, in the same order as the tabs.
+ * @slot tabs - The `auro-tab` elements for the tab list, wrapped in one element with `slot="tabs"`. {@category ui}
+ * @slot panels - The `auro-tabpanel` elements, one per tab, in the same order as the tabs. {@category ui}
  * @csspart tabgroup__root - The container that holds the tab list and the panels.
  * @csspart tabgroup__tabs - The wrapper element for the tabs, with the `tablist` role.
  * @csspart tabgroup__panels - The element that holds the panels, below the tab list.
@@ -63,6 +63,7 @@ export class AuroTabgroup extends LitElement {
        * @type {"default" | "inverse"}
        * @property {String} appearance
        * @default 'default'
+       * @category ui
        */
       appearance: {
         type: String,
@@ -83,6 +84,7 @@ export class AuroTabgroup extends LitElement {
       /**
        * Selects a tab as soon as the arrow keys, `Home`, or `End` move focus to it. Without it, people press `Enter` or `Space` to select.
        * @type {boolean}
+       * @category behavior
        */
       selectOnFocus: {
         type: Boolean,
