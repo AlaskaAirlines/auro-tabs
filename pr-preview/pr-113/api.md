@@ -34,6 +34,12 @@ A tab that shows its matching panel when selected. Use it only inside an `auro-t
 | -------- | ------------------------------------------------------------- | ------ | -------------------------------------------------------- |
 | register | `name` (string) - The tag name to register the element under. |        | Registers the element with the browser under a tag name. |
 
+### Slots
+
+| Name      | Category | Description      |
+| --------- | -------- | ---------------- |
+| (default) | ui       | The tab's label. |
+
 ### CSS shadow parts
 
 | Name     | Description                                   |
@@ -120,6 +126,12 @@ The content that shows when its matching tab is selected. Use it only inside an 
 | Name     | Parameters                                                    | Return | Description                                              |
 | -------- | ------------------------------------------------------------- | ------ | -------------------------------------------------------- |
 | register | `name` (string) - The tag name to register the element under. |        | Registers the element with the browser under a tag name. |
+
+### Slots
+
+| Name      | Category | Description                                         |
+| --------- | -------- | --------------------------------------------------- |
+| (default) | ui       | The content shown when the panel's tab is selected. |
 <!-- AURO-GENERATED-CONTENT:END -->
 <!-- AURO-GENERATED-CONTENT:START (FILE:src=./../docs/pages/examples.md) -->
 <!-- The below content is automatically added from ./../docs/pages/examples.md -->
